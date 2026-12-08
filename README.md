@@ -8,7 +8,7 @@ Este proyecto es un ejemplo de automatización de pruebas de servicios REST util
 - **src/test/java/examples/**: Ejemplos adicionales de pruebas.
 - **karate-config.js**: Configuración global de Karate.
 - **openapi.yml**: Contrato OpenAPI utilizado como referencia para las pruebas.
-- **pom.xml**: Archivo de configuración Maven con dependencias necesarias (incluyendo MySQL y Karate).
+- **pom.xml**: Archivo de configuración Maven con dependencias necesarias.
 - **target/karate-reports/**: Reportes generados automáticamente tras la ejecución de pruebas.
 
 ## Ejecución de pruebas
@@ -48,6 +48,6 @@ Este proyecto es un ejemplo de automatización de pruebas de servicios REST util
 
 ---
 
-**Autor:** Tu nombre aquí
+**Autor:** Jose Riquelme
 **Fecha:** 2026-04-26
 
