@@ -29,10 +29,6 @@ Al terminar, el reporte queda en `target/karate-reports/karate-summary.html`.
 - Valores exactos de la respuesta después de crear y actualizar.
 - Escenarios parametrizados con `Scenario Outline`.
 
-## Notas
 
-- Las pruebas usan un ID fijo, por lo que dependen de que ese registro exista en el ambiente.
-
----
 
 **Autor:** José Riquelme
