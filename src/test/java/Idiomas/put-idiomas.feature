@@ -1,36 +1,19 @@
-# language: es
+Feature: PUT /idiomas/{id}
 
-Feature: Pruebas de actualización de idiomas vía PUT /idiomas/{id}
-# Pruebas automáticas para el endpoint PUT /idiomas/{id} según contrato OpenAPI.
+  Background:
+    * url baseUrl
 
-Background:
-    # Base URL del servidor de producción
-    * url 'https://labqa-api-rest-crud-basic-tqa.onrender.com/api/v1'
-    * def endpoint = '/idiomas/'
-    * configure headers = { 'Content-Type': 'application/json' }
-
-Scenario: Actualizar idioma y validar status 200 y tipos de datos en la respuesta
-    * def idActualizar = 1
-    Given path endpoint + idActualizar
-    And request { idioma: 'Inglés', descripcion: 'Idioma hablado en varios países' }
+  Scenario: Actualizar un idioma devuelve 200 y los datos nuevos
+    * def creado = call read('crear-idioma.feature') { idioma: 'Italiano', descripcion: 'Descripción inicial' }
+    Given path 'idiomas', creado.id
+    And request { idioma: 'Italiano', descripcion: 'Idioma hablado en Italia' }
     When method put
     Then status 200
-    # Validar tipos de datos en la respuesta
-    And match response.id == '#number'
-    And match response.idioma == '#string'
-    And match response.descripcion == '#string'
+    And match response.id == creado.id
+    And match response.descripcion == 'Idioma hablado en Italia'
 
-Scenario: Actualizar idioma y validar status 200 y valores completos en la respuesta
-    * def idActualizar = 1
-    * def idiomaNuevo = 'Italiano'
-    * def descripcionNueva = 'Idioma hablado en Italia'
-    Given path endpoint + idActualizar
-    And request { idioma: #(idiomaNuevo), descripcion: #(descripcionNueva) }
+  Scenario: Actualizar un idioma que no existe devuelve 404
+    Given path 'idiomas', 999999
+    And request { idioma: 'Inexistente', descripcion: 'No debería actualizarse' }
     When method put
-    Then status 200
-    # Validar valores exactos en la respuesta
-    And match response.id == idActualizar
-    And match response.idioma == idiomaNuevo
-    And match response.descripcion == descripcionNueva
-
-# Nota: Se recomienda que el ID utilizado exista y sea válido en el entorno de pruebas para evitar falsos negativos.
+    Then status 404
