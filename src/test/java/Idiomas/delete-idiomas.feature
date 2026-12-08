@@ -1,20 +1,19 @@
-# language: es
+Feature: DELETE /idiomas/{id}
 
-Feature: Pruebas de eliminación de idiomas vía DELETE /idiomas/{id}
-# Pruebas automáticas para el endpoint DELETE /idiomas/{id} según contrato OpenAPI.
+  Background:
+    * url baseUrl
 
-Background:
-    # Base URL del servidor de producción
-    * url 'https://labqa-api-rest-crud-basic-tqa.onrender.com/api/v1'
-    * def endpoint = '/idiomas/'
-    * configure headers = { 'Content-Type': 'application/json' }
-
-Scenario: Eliminar idioma por ID y validar status 204 y body vacío (no null)
-    * def idEliminar = 1
-    Given path endpoint + idEliminar
+  Scenario: Eliminar un idioma devuelve 204 y después ya no existe
+    * def creado = call read('crear-idioma.feature') { idioma: 'Coreano', descripcion: 'Idioma hablado en Corea' }
+    Given path 'idiomas', creado.id
     When method delete
     Then status 204
-    # Validar que el body esté vacío pero no sea null
-    And match response == ''
 
-# Nota: Se recomienda que el ID utilizado exista y sea válido en el entorno de pruebas para evitar falsos negativos.
+    Given path 'idiomas', creado.id
+    When method get
+    Then status 404
+
+  Scenario: Eliminar un idioma que no existe devuelve 404
+    Given path 'idiomas', 999999
+    When method delete
+    Then status 404
