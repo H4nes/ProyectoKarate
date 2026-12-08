@@ -1,6 +1,5 @@
-# myproject
 
-Este proyecto es un ejemplo de automatización de pruebas de servicios REST utilizando Karate DSL y Java. Incluye pruebas para endpoints CRUD de un recurso "idiomas" siguiendo un contrato OpenAPI, así como integración con MySQL y generación de reportes automáticos.
+Este proyecto es un ejemplo de automatización de pruebas de servicios REST utilizando Karate DSL y Java. Incluye pruebas para endpoints CRUD de un recurso "idiomas" siguiendo un contrato OpenAPI y generación de reportes automáticos.
 
 ## Estructura del proyecto
 
@@ -14,7 +13,7 @@ Este proyecto es un ejemplo de automatización de pruebas de servicios REST util
 ## Ejecución de pruebas
 
 1. **Requisitos previos:**
-   - Java 15
+   - Java 17
    - Maven 3.6+
 
 2. **Instalación de dependencias:**
@@ -40,7 +39,6 @@ Este proyecto es un ejemplo de automatización de pruebas de servicios REST util
 
 ## Dependencias principales
 - [Karate DSL](https://github.com/karatelabs/karate)
-- [MySQL Connector/J](https://mvnrepository.com/artifact/mysql/mysql-connector-java)
 
 ## Notas
 - Asegúrate de que los IDs utilizados en las pruebas existan en el entorno de pruebas para evitar falsos negativos.
