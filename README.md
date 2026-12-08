@@ -14,7 +14,7 @@ Este proyecto es un ejemplo de automatización de pruebas de servicios REST util
 ## Ejecución de pruebas
 
 1. **Requisitos previos:**
-   - Java 8+
+   - Java 15
    - Maven 3.6+
 
 2. **Instalación de dependencias:**
