@@ -1,20 +1,9 @@
 function fn() {
-  var env = karate.env; // get system property 'karate.env'
-  karate.log('karate.env system property was:', env);
-  karate.log('------> Primer Log');
-
-  if (!env) {
-    env = 'dev';
-  }
   var config = {
-    env: env,
-    myVarName: 'someValue'
-  }
-  if (env == 'dev') {
-    // customize
-    // e.g. config.foo = 'bar';
-  } else if (env == 'e2e') {
-    // customize
-  }
+    baseUrl: 'https://labqa-api-rest-crud-basic-tqa.onrender.com/api/v1'
+  };
+  // El servidor gratuito de Render puede tardar en responder la primera vez
+  karate.configure('connectTimeout', 60000);
+  karate.configure('readTimeout', 60000);
   return config;
 }
