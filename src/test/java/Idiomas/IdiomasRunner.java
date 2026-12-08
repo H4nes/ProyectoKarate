@@ -2,30 +2,25 @@ package Idiomas;
 
 import com.intuit.karate.junit5.Karate;
 
-class IdiomasRunner {
+class IdiomasTest {
+
     @Karate.Test
-    Karate testPostIdiomas()
-    {
+    Karate testPostIdiomas() {
         return Karate.run("post-idiomas.feature").relativeTo(getClass());
     }
 
     @Karate.Test
-    Karate testGetIdiomas()
-    {
+    Karate testGetIdiomas() {
         return Karate.run("get-idiomas.feature").relativeTo(getClass());
     }
 
     @Karate.Test
-    Karate testPutIdiomas()
-    {
+    Karate testPutIdiomas() {
         return Karate.run("put-idiomas.feature").relativeTo(getClass());
     }
 
     @Karate.Test
-    Karate testDeleteIdiomas()
-    {
+    Karate testDeleteIdiomas() {
         return Karate.run("delete-idiomas.feature").relativeTo(getClass());
     }
-
 }
-
