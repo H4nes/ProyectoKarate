@@ -1,51 +1,38 @@
+# Pruebas de API con Karate DSL
 
-Este proyecto es un ejemplo de automatización de pruebas de servicios REST utilizando Karate DSL y Java. Incluye pruebas para endpoints CRUD de un recurso "idiomas" siguiendo un contrato OpenAPI y generación de reportes automáticos.
+Automatización de pruebas de una API REST de idiomas con Karate DSL y Java. Cubre el CRUD completo (GET, POST, PUT y DELETE) y valida las respuestas contra el contrato OpenAPI del servicio.
 
 ## Estructura del proyecto
 
-- **src/test/java/Idiomas/**: Features y runners para pruebas de endpoints de idiomas (GET, POST, PUT, DELETE).
-- **src/test/java/examples/**: Ejemplos adicionales de pruebas.
-- **karate-config.js**: Configuración global de Karate.
-- **openapi.yml**: Contrato OpenAPI utilizado como referencia para las pruebas.
-- **pom.xml**: Archivo de configuración Maven con dependencias necesarias.
-- **target/karate-reports/**: Reportes generados automáticamente tras la ejecución de pruebas.
+- **src/test/java/Idiomas/**: features y runner de las pruebas del recurso idiomas.
+- **src/test/java/karate-config.js**: configuración global de Karate.
+- **Resource/openapi.yml**: contrato OpenAPI usado como referencia para las validaciones.
+- **pom.xml**: configuración de Maven y dependencias.
 
-## Ejecución de pruebas
+## Requisitos
 
-1. **Requisitos previos:**
-   - Java 17
-   - Maven 3.6+
+- Java 17 o superior
+- Maven 3.6 o superior
 
-2. **Instalación de dependencias:**
-   Ejecuta:
-   ```sh
-   mvn clean install
-   ```
+## Ejecución
 
-3. **Ejecución de pruebas:**
-   Ejecuta:
-   ```sh
-   mvn test
-   ```
+```sh
+mvn test
+```
 
-4. **Visualización de reportes:**
-   Abre el archivo `target/karate-reports/karate-summary.html` en tu navegador para ver los resultados.
+Al terminar, el reporte queda en `target/karate-reports/karate-summary.html`.
 
-## Buenas prácticas implementadas
-- Validación de status codes y tipos de datos según contrato OpenAPI.
-- Uso de escenarios outline para pruebas parametrizadas.
-- Comentarios concisos y relevantes en los features.
-- Configuración para apuntar a servidor de producción.
+## Qué se valida
 
-## Dependencias principales
-- [Karate DSL](https://github.com/karatelabs/karate)
+- Códigos de estado según el contrato OpenAPI.
+- Tipos de datos de la respuesta con marcadores de Karate (`#number`, `#string`).
+- Valores exactos de la respuesta después de crear y actualizar.
+- Escenarios parametrizados con `Scenario Outline`.
 
 ## Notas
-- Asegúrate de que los IDs utilizados en las pruebas existan en el entorno de pruebas para evitar falsos negativos.
-- El archivo `openapi.yml` debe estar actualizado para reflejar los cambios en la API.
+
+- Las pruebas usan un ID fijo, por lo que dependen de que ese registro exista en el ambiente.
 
 ---
 
-**Autor:** Jose Riquelme
-**Fecha:** 2026-04-26
-
+**Autor:** José Riquelme
